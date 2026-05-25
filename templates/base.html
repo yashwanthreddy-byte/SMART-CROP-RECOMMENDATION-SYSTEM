@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Crop Recommendation System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Mukta', 'sans-serif'], // Popular for Indian languages support too
+                    },
+                    colors: {
+                        farm: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a', // primary
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d', // earthy dark
+                            950: '#052e16',
+                            brown: '#8B4513'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .bg-farm-img {
+            background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+
+<body class="bg-farm-img min-h-screen text-gray-800 flex flex-col font-sans">
+    <div class="fixed inset-0 bg-farm-900/40 -z-10"></div>
+
+    <nav class="glass-panel sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="{{ url_for('home') }}"
+                        class="flex-shrink-0 flex items-center text-farm-700 font-bold text-2xl tracking-tight">
+                        <i class="fas fa-leaf mr-2 text-farm-600"></i> <span class="hidden sm:inline"
+                            data-i18n="app_title">Smart Crop</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <select id="langSelector"
+                        class="form-select rounded-lg border-green-300 text-sm py-1.5 px-3 focus:ring-farm-500 focus:border-farm-500 text-farm-800 bg-white shadow-sm appearance-none cursor-pointer">
+                        <option value="EN">English</option>
+                        <option value="HI">हिंदी</option>
+                        <option value="MR">मराठी</option>
+                        <option value="TE">తెలుగు</option>
+                    </select>
+                    {% if session.get('user_id') %}
+                    <a href="{{ url_for('dashboard') }}"
+                        class="text-farm-800 hover:text-farm-600 font-semibold hidden sm:flex items-center"><i
+                            class="fas fa-chart-pie mr-1"></i> <span data-i18n="nav_dashboard">Dashboard</span></a>
+                    <a href="{{ url_for('logout') }}"
+                        class="bg-red-50 text-red-700 px-3 py-1.5 rounded-lg text-sm font-semibold border border-red-200 hover:bg-red-100 transition shadow-sm flex items-center"><i
+                            class="fas fa-sign-out-alt mr-1"></i> <span data-i18n="nav_logout">Logout</span></a>
+                    {% else %}
+                    <a href="{{ url_for('login') }}"
+                        class="text-farm-800 hover:text-farm-600 font-semibold flex items-center"><i
+                            class="fas fa-user-circle mr-1"></i> <span data-i18n="nav_login">Login</span></a>
+                    <a href="{{ url_for('register') }}"
+                        class="bg-farm-600 text-white px-4 py-2 rounded-lg font-semibold shadow-md hover:bg-farm-700 transform hover:scale-105 transition-all"><span
+                            data-i18n="nav_register">Register</span></a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col justify-center">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="mb-6 space-y-3 relative z-10 w-full max-w-md mx-auto">
+            {% for category, message in messages %}
+            <div
+                class="p-4 rounded-xl shadow-md border-l-4 {% if category == 'success' %}bg-green-50 text-green-800 border-farm-500{% else %}bg-red-50 text-red-800 border-red-500{% endif %} flex justify-between items-center transform transition-all translate-y-0 opacity-100">
+                <div class="flex items-center text-lg">
+                    {% if category == 'success' %}
+                    <i class="fas fa-check-circle text-farm-500 mr-3 text-xl"></i>
+                    {% else %}
+                    <i class="fas fa-exclamation-triangle text-red-500 mr-3 text-xl"></i>
+                    {% endif %}
+                    <span class="font-medium" data-i18n="{{ message }}">{{ message }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="glass-panel mt-auto py-6 border-t border-farm-200 text-center text-farm-800">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+            <p class="font-medium text-sm sm:text-base" data-i18n="footer_credits">&copy; 2026 Smart Crop
+                Recommendation. Designed for Indian Farmers 👨🏽‍🌾</p>
+            <div class="flex space-x-6 text-2xl">
+                <a href="#" class="text-farm-600 hover:text-farm-800 hover:scale-110 transition-transform"
+                    title="Weather Info"><i class="fas fa-cloud-sun"></i></a>
+                <a href="#" class="text-farm-600 hover:text-farm-800 hover:scale-110 transition-transform"
+                    title="Market Rates"><i class="fas fa-chart-line"></i></a>
+                <a href="#" class="text-farm-600 hover:text-farm-800 hover:scale-110 transition-transform"
+                    title="Help/Support"><i class="fas fa-headset"></i></a>
+            </div>
+        </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

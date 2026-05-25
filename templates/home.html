@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="w-full relative z-10 mb-12">
+    <!-- Hero Section -->
+    <div class="text-center py-12 md:py-20 px-4">
+        <h1 class="text-4xl md:text-6xl font-extrabold text-farm-900 drop-shadow-sm mb-6" data-i18n="home_title">
+            Smart Crop Recommendation System
+        </h1>
+        <p class="text-xl md:text-2xl text-farm-800 max-w-3xl mx-auto font-medium leading-relaxed bg-white/70 backdrop-blur-sm p-6 rounded-2xl shadow-sm border border-farm-100"
+            data-i18n="home_desc">
+            This platform helps farmers select the most suitable crops based on soil condition, water availability,
+            location, and season. Discover the best crops to grow for better yield and productivity.
+        </p>
+    </div>
+
+    <!-- Feature Highlights -->
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <div
+            class="glass-panel p-6 rounded-2xl shadow-lg border-t-4 border-blue-500 text-center transform hover:-translate-y-2 transition-transform">
+            <i class="fas fa-water text-4xl text-blue-500 mb-4"></i>
+            <h3 class="text-xl font-bold text-farm-900 mb-2" data-i18n="home_feat1_title">Water Info</h3>
+            <p class="text-farm-700" data-i18n="home_feat1_desc">Analyzes based on local rainfall and irrigation
+                availability.</p>
+        </div>
+        <div
+            class="glass-panel p-6 rounded-2xl shadow-lg border-t-4 border-farm-brown text-center transform hover:-translate-y-2 transition-transform">
+            <i class="fas fa-layer-group text-4xl text-farm-brown mb-4"></i>
+            <h3 class="text-xl font-bold text-farm-900 mb-2" data-i18n="home_feat2_title">Soil Conditions</h3>
+            <p class="text-farm-700" data-i18n="home_feat2_desc">Factors in soil type, color, and essential nutrients
+                (N-P-K).</p>
+        </div>
+        <div
+            class="glass-panel p-6 rounded-2xl shadow-lg border-t-4 border-yellow-500 text-center transform hover:-translate-y-2 transition-transform">
+            <i class="fas fa-cloud-sun text-4xl text-yellow-500 mb-4"></i>
+            <h3 class="text-xl font-bold text-farm-900 mb-2" data-i18n="home_feat3_title">Weather & Season</h3>
+            <p class="text-farm-700" data-i18n="home_feat3_desc">Matches crops to Kharif, Rabi, and Summer seasons
+                perfectly.</p>
+        </div>
+        <div
+            class="glass-panel p-6 rounded-2xl shadow-lg border-t-4 border-green-500 text-center transform hover:-translate-y-2 transition-transform">
+            <i class="fas fa-chart-line text-4xl text-green-500 mb-4"></i>
+            <h3 class="text-xl font-bold text-farm-900 mb-2" data-i18n="home_feat4_title">Maximize Yield</h3>
+            <p class="text-farm-700" data-i18n="home_feat4_desc">Get the top 3 best crop choices completely tailored to
+                your farm.</p>
+        </div>
+    </div>
+
+    <!-- Image Gallery -->
+    <div class="max-w-7xl mx-auto px-4 mb-16">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="relative rounded-2xl overflow-hidden shadow-md group aspect-w-4 aspect-h-3 bg-farm-100">
+                <img src="https://spanishboosting.com/wp-content/uploads/2024/04/organic-rice.jpg" alt="Rice Field"
+                    class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+                    <p class="text-white font-bold text-lg" data-i18n="Rice">Rice</p>
+                </div>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden shadow-md group aspect-w-4 aspect-h-3 bg-farm-100">
+                <img src="https://m.media-amazon.com/images/I/714xCG6CxKL._AC_UF1000,1000_QL80_.jpg" alt="Wheat Field"
+                    class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+                    <p class="text-white font-bold text-lg" data-i18n="Wheat">Wheat</p>
+                </div>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden shadow-md group aspect-w-4 aspect-h-3 bg-farm-100">
+                <img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?q=80&w=600&auto=format&fit=crop"
+                    alt="Maize Field"
+                    class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+                    <p class="text-white font-bold text-lg" data-i18n="Maize">Maize</p>
+                </div>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden shadow-md group aspect-w-4 aspect-h-3 bg-farm-100">
+                <img src="{{ url_for('static', filename='images/cotton.jpg') }}" alt="Cotton"
+                    class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+                    <p class="text-white font-bold text-lg" data-i18n="Cotton">Cotton</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="text-center py-8">
+        <p class="text-2xl text-farm-900 font-bold drop-shadow-sm mb-6" data-i18n="home_cta">Ready to start growing the
+            smart way?</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a href="{{ url_for('login') }}"
+                class="inline-flex items-center justify-center px-10 py-5 border border-transparent rounded-full shadow-xl text-2xl font-bold text-white bg-farm-600 hover:bg-farm-700 focus:outline-none focus:ring-4 focus:ring-farm-500 transform hover:-translate-y-1 transition-all">
+                <i class="fas fa-sign-in-alt mr-3"></i> <span data-i18n="nav_login">Login to Dashboard</span>
+            </a>
+            <a href="{{ url_for('register') }}"
+                class="inline-flex items-center justify-center px-10 py-5 border-2 border-farm-600 rounded-full shadow-lg text-2xl font-bold text-farm-800 bg-white hover:bg-farm-50 focus:outline-none focus:ring-4 focus:ring-farm-500 transform hover:-translate-y-1 transition-all">
+                <i class="fas fa-user-plus mr-3 text-farm-600"></i> <span data-i18n="nav_register">Register Now</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

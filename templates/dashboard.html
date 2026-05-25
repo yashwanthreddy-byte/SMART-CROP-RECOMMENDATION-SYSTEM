@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="w-full mx-auto relative z-10 my-6">
+    <div class="glass-panel p-6 sm:p-8 rounded-2xl shadow-xl border-t-8 border-farm-500">
+
+        <div class="flex items-center justify-between mb-8 border-b-2 border-farm-100 pb-6">
+            <div>
+                <h1 class="text-3xl font-bold text-farm-900">Welcome, {{ full_name }}! 👋</h1>
+                <p class="text-farm-700 mt-2 text-lg" data-i18n="dash_welcome_sub">Let's find the best crop for your
+                    farm.</p>
+            </div>
+            <div class="hidden sm:block opacity-80">
+                <i class="fas fa-seedling text-6xl text-farm-500"></i>
+            </div>
+        </div>
+
+        <form method="POST" action="{{ url_for('predict') }}" class="space-y-8">
+            <!-- Location & Weather -->
+            <div class="bg-white/60 p-6 rounded-xl border border-farm-200 shadow-sm hover:shadow-md transition-shadow">
+                <h3 class="text-xl font-bold text-farm-800 mb-5 flex items-center border-b border-gray-100 pb-2">
+                    <i class="fas fa-cloud-sun text-yellow-500 mr-3 text-2xl"></i> <span
+                        data-i18n="sec_location">Location & Weather</span>
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-farm-900 font-semibold mb-2 text-lg"
+                            data-i18n="lbl_state">State</label>
+                        <select name="state" id="stateSelect" required
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-farm-200 focus:border-farm-500 outline-none text-lg transition-colors bg-white appearance-none cursor-pointer">
+                            <option value="" disabled selected data-i18n="placeholder_select_state">Select State
+                            </option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-farm-900 font-semibold mb-2 text-lg"
+                            data-i18n="lbl_district">District</label>
+                        <select name="district" id="districtSelect" required
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-farm-200 focus:border-farm-500 outline-none text-lg transition-colors bg-white appearance-none cursor-pointer">
+                            <option value="" disabled selected data-i18n="placeholder_select_district">Select District
+                            </option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-farm-900 font-semibold mb-2 text-lg" data-i18n="lbl_rainfall">Rainfall
+                            Level (mm)</label>
+                        <input type="number" name="rainfall" min="0" required placeholder="e.g. 500"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-farm-200 focus:border-farm-500 outline-none text-lg transition-colors bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-farm-900 font-semibold mb-2 text-lg"
+                            data-i18n="lbl_season">Season</label>
+                        <div class="relative">
+                            <select name="season"
+                                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-farm-200 focus:border-farm-500 outline-none text-lg transition-colors bg-white appearance-none cursor-pointer">
+                                <option value="Kharif" data-i18n="opt_kharif">Kharif (Monsoon)</option>
+                                <option value="Rabi" data-i18n="opt_rabi">Rabi (Winter)</option>
+                                <option value="Summer" data-i18n="opt_summer">Zaid (Summer)</option>
+                            </select>
+                            <div
+                                class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soil Information -->
+            <div class="bg-white/60 p-6 rounded-xl border border-farm-200 shadow-sm hover:shadow-md transition-shadow">
+                <h3 class="text-xl font-bold text-farm-800 mb-5 flex items-center border-b border-gray-100 pb-2">
+                    <i class="fas fa-layer-group text-farm-brown mr-3 text-2xl"></i> <span data-i18n="sec_soil">Soil
+                        Details</span>
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-farm-900 font-semibold mb-2 text-lg" data-i18n="lbl_soil_type">Soil
+                            Type</label>
+                        <div class="relative">
+                            <select name="soil_type"
+                                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-farm-200 focus:border-farm-500 outline-none text-lg transition-colors bg-white appearance-none cursor-pointer">
+                                <option value="Loamy" data-i18n="opt_loamy">Loamy</option>
+                                <option value="Clay" data-i18n="opt_clay">Clay</option>
+                                <option value="Sandy" data-i18n="opt_sandy">Sandy</option>
+                            </select>
+                            <div
+                                class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-farm-900 font-semibold mb-2 text-lg" data-i18n="lbl_soil_color">Soil
+                            Color</label>
+                        <div class="relative">
+                            <select name="soil_color"
+                                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-farm-200 focus:border-farm-500 outline-none text-lg transition-colors bg-white appearance-none cursor-pointer">
+                                <option value="Black" data-i18n="opt_black">Black</option>
+                                <option value="Red" data-i18n="opt_red">Red</option>
+                                <option value="Brown" data-i18n="opt_brown">Brown</option>
+                                <option value="Sandy" data-i18n="opt_light">Light / Sandy</option>
+                            </select>
+                            <div
+                                class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Water & Nutrients -->
+            <div class="bg-white/60 p-6 rounded-xl border border-farm-200 shadow-sm hover:shadow-md transition-shadow">
+                <h3 class="text-xl font-bold text-farm-800 mb-5 flex items-center border-b border-gray-100 pb-2">
+                    <i class="fas fa-water text-blue-500 mr-3 text-2xl"></i> <span data-i18n="sec_water">Water & Soil
+                        Nutrients</span>
+                </h3>
+
+                <div class="mb-8">
+                    <label class="block text-farm-900 font-semibold mb-3 flex justify-between text-lg">
+                        <span data-i18n="lbl_water_avail">Water Availability</span>
+                        <span id="waterVal"
+                            class="text-blue-600 font-bold bg-blue-50 px-3 py-1 rounded-full text-base">50%</span>
+                    </label>
+                    <input type="range" name="water_availability" min="0" max="100" value="50"
+                        oninput="document.getElementById('waterVal').textContent = this.value + '%'"
+                        class="w-full h-3 bg-blue-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                    <div class="flex justify-between text-xs text-gray-500 mt-2 font-medium px-1">
+                        <span data-i18n="lbl_low">Low / Dry</span>
+                        <span data-i18n="lbl_med">Medium</span>
+                        <span data-i18n="lbl_high">Abundant</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-farm-900 font-semibold mb-2" data-i18n="lbl_n">Nitrogen (N)</label>
+                        <input type="number" name="nitrogen" min="0" placeholder="e.g. 10" required
+                            class="w-full px-4 py-2 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-farm-200 focus:border-farm-500 outline-none bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-farm-900 font-semibold mb-2" data-i18n="lbl_p">Phosphorus (P)</label>
+                        <input type="number" name="phosphorus" min="0" placeholder="e.g. 5" required
+                            class="w-full px-4 py-2 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-farm-200 focus:border-farm-500 outline-none bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-farm-900 font-semibold mb-2" data-i18n="lbl_k">Potassium (K)</label>
+                        <input type="number" name="potassium" min="0" placeholder="e.g. 15" required
+                            class="w-full px-4 py-2 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-farm-200 focus:border-farm-500 outline-none bg-white">
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center">
+                <button type="submit"
+                    class="w-full sm:w-auto inline-flex items-center justify-center px-10 py-5 border border-transparent rounded-full shadow-lg text-2xl font-bold text-white bg-farm-600 hover:bg-farm-700 hover:scale-105 transition-all focus:outline-none focus:ring-4 focus:ring-farm-500">
+                    <i class="fas fa-magic mr-3"></i> <span data-i18n="btn_get_rec">Get Crop Recommendation</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
